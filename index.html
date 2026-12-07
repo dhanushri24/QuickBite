@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Delicious Food, Delivered Fast</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="logo">🍔 Quick<span>Bite</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+           <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
+            <button class="cart-btn" onclick="openCart()">
+                🛒 Cart <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">✨ FRESH FOOD. FAST DELIVERY.</span>
+
+            <h1>
+                Delicious Food,<br>
+                <span>Delivered With Love.</span>
+            </h1>
+
+            <p>
+                Craving something delicious? Discover your favourite meals,
+                freshly prepared and delivered straight to your doorstep.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#menu" class="primary-btn">Explore Menu →</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>6+</h3>
+                    <p>Food Choices</p>
+                </div>
+
+                <div>
+                    <h3>30 min</h3>
+                    <p>Fast Delivery</p>
+                </div>
+
+                <div>
+                    <h3>100%</h3>
+                    <p>Fresh Food</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"
+                alt="Delicious burger">
+
+            <div class="floating-badge">
+                <span>🔥</span>
+                <div>
+                    <strong>Fresh & Tasty</strong>
+                    <small>Made with love</small>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+        <div>
+            <h2>Find Your Favourite Food 🍽️</h2>
+            <p>Search for something delicious.</p>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search food items..."
+        >
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories-section">
+
+        <h2>Explore Categories</h2>
+
+        <div class="category-list">
+            <button class="category-btn active"
+                onclick="filterCategory('All', this)">All</button>
+
+            <button class="category-btn"
+                onclick="filterCategory('Coffee', this)">☕ Coffee</button>
+
+            <button class="category-btn"
+                onclick="filterCategory('Snacks', this)">🍟 Snacks</button>
+
+            <button class="category-btn"
+                onclick="filterCategory('Meals', this)">🍱 Meals</button>
+        </div>
+
+    </section>
+
+
+    <!-- MENU SECTION -->
+    <section class="menu-section" id="menu">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">OUR MENU</span>
+                <h2>Popular Dishes</h2>
+                <p>Explore our delicious collection.</p>
+            </div>
+        </div>
+
+        <div id="menuContainer" class="menu-container">
+            <p>Loading delicious food...</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div>
+            <span class="section-tag">WHY QUICKBITE?</span>
+            <h2>Good Food. Great Mood.</h2>
+            <p>
+                At QuickBite, we believe every meal should be special.
+                Choose your favourites, place your order and enjoy
+                delicious food with a simple ordering experience.
+            </p>
+        </div>
+
+        <div class="about-features">
+            <div>🚀 <strong>Fast Service</strong></div>
+            <div>🥗 <strong>Fresh Ingredients</strong></div>
+            <div>❤️ <strong>Made With Love</strong></div>
+        </div>
+
+    </section>
+
+
+    <!-- CART MODAL -->
+    <div class="modal" id="cartModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeCart()">×</button>
+
+            <h2>🛒 Your Cart</h2>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <h3>Total: ₹<span id="cartTotal">0</span></h3>
+            </div>
+
+            <button class="primary-btn full-btn" onclick="checkout()">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkoutModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeCheckout()">×</button>
+
+            <h2>📋 Checkout</h2>
+
+            <form id="checkoutForm">
+
+                <label>Full Name</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="customerPhone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9]{10}" required>
+
+                <label>Delivery Address</label>
+                <textarea id="customerAddress"
+                    placeholder="Enter your delivery address"
+                    required></textarea>
+
+                <label>Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select payment method</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="UPI (Demo)">UPI (Demo)</option>
+                </select>
+
+                <div id="checkoutSummary"></div>
+
+                <h3>Total: ₹<span id="finalAmount">0</span></h3>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Confirm Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MY ORDERS MODAL -->
+    <div class="modal" id="ordersModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeOrders()">×</button>
+
+            <h2>📦 My Orders</h2>
+
+            <div id="ordersList">
+                <p>Your orders will appear here.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#" class="logo">🍔 Quick<span>Bite</span></a>
+
+        <p>Delicious food, delivered with love.</p>
+
+        <p class="copyright">
+            © 2026 QuickBite. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
