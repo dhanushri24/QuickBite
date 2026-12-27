@@ -1,12 +1,13 @@
 import { loadMenu } from "./api.js";
 import { displayMenu } from "./ui.js";
-import { setCategory, setSearchText } from "./utils.js";
+import { setCategory, setSearchText, debounce } from "./utils.js";
 
 let menu = [];
 let cart = [];
+let sortOrder = "default";
 
 function renderMenu() {
-    displayMenu(menu, addToCart);
+    displayMenu(menu, addToCart, sortOrder);
 }
 
 function addToCart(id) {
@@ -38,10 +39,12 @@ document.querySelector(".cart-btn").addEventListener("click", () => {
     document.getElementById("cartModal").style.display = "flex";
 });
 
-document.getElementById("searchInput").addEventListener("input", event => {
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", debounce(event => {
     setSearchText(event.target.value);
     renderMenu();
-});
+}, 300));
 
 document.querySelectorAll(".category-btn").forEach(button => {
     button.addEventListener("click", () => {
@@ -60,7 +63,10 @@ document.querySelectorAll(".category-btn").forEach(button => {
         renderMenu();
     });
 });
-
+document.getElementById("sortSelect").addEventListener("change", function () {
+    sortOrder = this.value;
+    renderMenu();
+});
 menu = await loadMenu();
 renderMenu();
 updateCart();
