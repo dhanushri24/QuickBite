@@ -273,6 +273,22 @@
 
     <!-- JAVASCRIPT -->
     <script type="module" src="main.js"></script>
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
 
+<!-- CUSTOM CONFIRMATION MODAL -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content confirm-content">
+        <button class="close-btn" id="confirmClose">×</button>
+
+        <h2>Are you sure?</h2>
+        <p id="confirmMessage">Do you want to remove this item?</p>
+
+        <div class="confirm-actions">
+            <button class="primary-btn" id="confirmYes">Yes, Remove</button>
+            <button class="secondary-btn" id="confirmNo">Cancel</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>
