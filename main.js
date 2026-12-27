@@ -352,3 +352,35 @@ window.filterCategory = (category, button) => {
 menu = await loadMenu();
 renderMenu();
 updateCart();
+// DARK / LIGHT THEME TOGGLE
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("quickbiteTheme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Toggle theme
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    localStorage.setItem("quickbiteTheme", isDark ? "dark" : "light");
+});
+// FOOD DETAILS POPUP CLOSE
+window.closeFoodDetails = function () {
+    document.getElementById("foodDetailsModal").style.display = "none";
+};
+
+// Close popup when clicking outside
+document.getElementById("foodDetailsModal").addEventListener("click", function (event) {
+    if (event.target === this) {
+        this.style.display = "none";
+    }
+});

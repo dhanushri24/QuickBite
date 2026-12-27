@@ -830,3 +830,555 @@ a {
         text-align: center;
     }
 }
+/* ===================================
+   QUICKBITE FUTURISTIC DARK THEME
+=================================== */
+
+body.dark-mode {
+    background: #080B14 !important;
+    color: #F1F5F9 !important;
+    transition: all 0.3s ease;
+}
+
+/* HEADER */
+body.dark-mode header {
+    background: #0D1220 !important;
+    border-bottom: 1px solid #8B5CF6;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+/* ALL MAIN SECTIONS */
+body.dark-mode section,
+body.dark-mode main {
+    background-color: #080B14 !important;
+    color: #F1F5F9 !important;
+}
+
+/* FOOD CARDS */
+body.dark-mode .food-card,
+body.dark-mode .menu-card,
+body.dark-mode #menuContainer > div {
+    background: #151A2D !important;
+    color: #F1F5F9 !important;
+    border: 1px solid #272E48 !important;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.08);
+    transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+body.dark-mode .food-card:hover,
+body.dark-mode .menu-card:hover,
+body.dark-mode #menuContainer > div:hover {
+    border-color: #A855F7 !important;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    transform: translateY(-5px);
+}
+
+/* HEADINGS */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #C4B5FD !important;
+}
+
+/* PARAGRAPHS */
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode span {
+    color: #E2E8F0;
+}
+
+/* BUTTONS */
+body.dark-mode button {
+    transition: 0.3s ease;
+}
+
+body.dark-mode .cart-btn,
+body.dark-mode .orders-btn {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.25);
+}
+
+body.dark-mode button:hover {
+    filter: brightness(1.2);
+}
+
+/* INPUTS */
+body.dark-mode input,
+body.dark-mode select {
+    background: #151A2D !important;
+    color: white !important;
+    border: 1px solid #7C3AED !important;
+}
+
+/* MODALS */
+body.dark-mode .modal,
+body.dark-mode .modal-content {
+    background: #0D1220 !important;
+    color: white !important;
+    border: 1px solid #8B5CF6;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+}
+
+/* FOOTER */
+body.dark-mode footer {
+    background: #05070D !important;
+    color: #94A3B8 !important;
+    border-top: 1px solid #272E48;
+}
+
+/* LINKS */
+body.dark-mode a {
+    color: #22D3EE;
+}
+
+/* THEME BUTTON */
+#themeToggle {
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: bold;
+}
+/* PURE WHITE LIGHT THEME */
+
+body:not(.dark-mode) {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) header,
+body:not(.dark-mode) nav {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) section,
+body:not(.dark-mode) main {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) .food-card,
+body:not(.dark-mode) .menu-card,
+body:not(.dark-mode) #menuContainer > div {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+    border: 1px solid #EEEEEE !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+body:not(.dark-mode) h1,
+body:not(.dark-mode) h2,
+body:not(.dark-mode) h3,
+body:not(.dark-mode) p {
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) footer {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+/* LIGHT THEME - TEXT VISIBILITY FIX */
+
+body:not(.dark-mode) {
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) h1,
+body:not(.dark-mode) h2,
+body:not(.dark-mode) h3,
+body:not(.dark-mode) h4 {
+    color: #171717 !important;
+}
+
+body:not(.dark-mode) p,
+body:not(.dark-mode) span,
+body:not(.dark-mode) label,
+body:not(.dark-mode) li {
+    color: #333333 !important;
+}
+
+body:not(.dark-mode) button {
+    color: #222222;
+}
+
+body:not(.dark-mode) input,
+body:not(.dark-mode) select,
+body:not(.dark-mode) textarea {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+    border: 1px solid #CCCCCC !important;
+}
+
+body:not(.dark-mode) .food-card *,
+body:not(.dark-mode) .menu-card * {
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) a {
+    color: #6D28D9 !important;
+}
+/* LIGHT THEME - CATEGORIES & ABOUT TEXT */
+
+body:not(.dark-mode) .categories,
+body:not(.dark-mode) .category-section,
+body:not(.dark-mode) #categories {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) .categories *,
+body:not(.dark-mode) .category-section *,
+body:not(.dark-mode) #categories * {
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) .about,
+body:not(.dark-mode) .about-section,
+body:not(.dark-mode) #about {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+}
+
+body:not(.dark-mode) .about *,
+body:not(.dark-mode) .about-section *,
+body:not(.dark-mode) #about * {
+    color: #222222 !important;
+}
+/* LIGHT THEME - CATEGORIES & ABOUT BACKGROUND FIX */
+
+body:not(.dark-mode) .categories,
+body:not(.dark-mode) .category-section,
+body:not(.dark-mode) #categories,
+body:not(.dark-mode) .about,
+body:not(.dark-mode) .about-section,
+body:not(.dark-mode) #about {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #222222 !important;
+    box-shadow: none !important;
+}
+
+/* Inner cards and containers */
+body:not(.dark-mode) .categories .card,
+body:not(.dark-mode) .category-section .card,
+body:not(.dark-mode) .about .card,
+body:not(.dark-mode) .about-section .card {
+    background: #FFFFFF !important;
+    color: #222222 !important;
+    border: 1px solid #EEEEEE !important;
+}
+/* =====================================
+   QUICKBITE BEAUTIFUL LIGHT THEME
+===================================== */
+
+body:not(.dark-mode) {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+}
+
+/* HEADER */
+body:not(.dark-mode) header {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+    box-shadow: 0 3px 15px rgba(100, 70, 150, 0.08);
+}
+
+/* SEARCH SECTION */
+body:not(.dark-mode) .search-section {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+}
+
+/* CATEGORIES SECTION */
+body:not(.dark-mode) .categories-section {
+    background: #F6F3FF !important;
+    color: #25213B !important;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+body:not(.dark-mode) .category-btn {
+    background: #FFFFFF !important;
+    color: #35265E !important;
+    border: 1px solid #DDD3FF !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(100, 70, 150, 0.08);
+}
+
+body:not(.dark-mode) .category-btn:hover,
+body:not(.dark-mode) .category-btn.active {
+    background: #7C3AED !important;
+    color: #FFFFFF !important;
+    border-color: #7C3AED !important;
+}
+
+/* MENU SECTION */
+body:not(.dark-mode) .menu-section {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+}
+
+/* FOOD CARDS */
+body:not(.dark-mode) .food-card {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+    border: 1px solid #EAE5F5 !important;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(70, 40, 120, 0.08);
+}
+
+/* FOOD CARD TEXT */
+body:not(.dark-mode) .food-details h3 {
+    color: #211A35 !important;
+}
+
+body:not(.dark-mode) .food-description {
+    color: #6B647C !important;
+}
+
+body:not(.dark-mode) .food-category {
+    color: #7C3AED !important;
+}
+
+body:not(.dark-mode) .food-bottom strong {
+    color: #6D28D9 !important;
+}
+
+/* ABOUT SECTION */
+body:not(.dark-mode) .about-section {
+    background: #F6F3FF !important;
+    color: #25213B !important;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+body:not(.dark-mode) .about-section h2,
+body:not(.dark-mode) .about-section h3 {
+    color: #35265E !important;
+}
+
+body:not(.dark-mode) .about-section p {
+    color: #5B536F !important;
+}
+
+/* ABOUT FEATURE CARDS */
+body:not(.dark-mode) .about-features div {
+    background: #FFFFFF !important;
+    color: #35265E !important;
+    border: 1px solid #E5DDF8 !important;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(70, 40, 120, 0.07);
+}
+
+/* SECTION HEADINGS */
+body:not(.dark-mode) .section-heading {
+    color: #30204F !important;
+}
+
+/* INPUTS */
+body:not(.dark-mode) #searchInput,
+body:not(.dark-mode) input,
+body:not(.dark-mode) select {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+    border: 1px solid #D9CFF0 !important;
+}
+
+/* MODALS */
+body:not(.dark-mode) .modal-content {
+    background: #FFFFFF !important;
+    color: #25213B !important;
+    border: 1px solid #E5DDF8 !important;
+}
+
+/* FOOTER */
+body:not(.dark-mode) footer {
+    background: #F6F3FF !important;
+    color: #4B4263 !important;
+}
+
+/* ALL LIGHT THEME HEADINGS */
+body:not(.dark-mode) h1,
+body:not(.dark-mode) h2,
+body:not(.dark-mode) h3,
+body:not(.dark-mode) h4 {
+    color: #29203F !important;
+}
+
+/* ALL LIGHT THEME PARAGRAPHS */
+body:not(.dark-mode) p {
+    color: #514963 !important;
+}
+/* ========================================
+   QUICKBITE PREMIUM PRODUCT DETAILS CARD
+======================================== */
+
+.details-page {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+/* MAIN POPUP CARD */
+.details-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 35px;
+
+    background: #FFFFFF;
+    color: #25213B;
+
+    border-radius: 25px;
+    border: 1px solid #E9E1F7;
+    box-shadow: 0 15px 45px rgba(80, 40, 140, 0.15);
+
+    transition: 0.3s ease;
+}
+
+/* FOOD IMAGE */
+.details-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* INFORMATION SIDE */
+.details-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* CATEGORY LABEL */
+.details-info span {
+    background: #F0E7FF;
+    color: #7C3AED;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* FOOD NAME */
+.details-info h1 {
+    font-size: 34px;
+    color: #24143F;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* PRICE POPUP STYLE */
+.details-info h2 {
+    font-size: 30px;
+    color: #7C3AED;
+    background: #F5F0FF;
+    padding: 12px 22px;
+    border-radius: 14px;
+    margin: 0;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.08);
+}
+
+/* DESCRIPTION */
+.details-info p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5B536F;
+    margin: 0;
+}
+
+/* BACK TO MENU */
+.details-info .primary-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 28px;
+
+    background: linear-gradient(135deg, #7C3AED, #9333EA);
+    color: white !important;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgba(124, 58, 237, 0.25);
+    transition: 0.3s ease;
+}
+
+.details-info .primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4);
+}
+
+/* DARK THEME */
+body.dark-mode .details-card {
+    background: #151A2D;
+    color: #F1F5F9;
+    border: 1px solid #35304F;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .details-info h1 {
+    color: #C4B5FD;
+}
+
+body.dark-mode .details-info p {
+    color: #CBD5E1;
+}
+
+body.dark-mode .details-info span {
+    background: #292044;
+    color: #C4B5FD;
+}
+
+body.dark-mode .details-info h2 {
+    background: #211A3B;
+    color: #A78BFA;
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+@media (max-width: 750px) {
+    .details-page {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .details-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 22px;
+    }
+
+    .details-card img {
+        height: 260px;
+    }
+
+    .details-info h1 {
+        font-size: 27px;
+    }
+
+    .details-info h2 {
+        font-size: 25px;
+    }
+}
+/* BIGGER PRICE IN FOOD DETAILS POPUP */
+#foodDetailsModal .details-info h2 {
+    font-size: 42px !important;
+    padding: 16px 28px;
+    font-weight: 800;
+}
+
+#foodDetailsModal .details-info h2 span {
+    font-size: 42px !important;
+}

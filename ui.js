@@ -49,9 +49,9 @@ export function displayMenu(menu, addToCart, sortOrder = "default") {
                 <p class="food-description">
                     Freshly prepared and delicious!
                 </p>
-                <a href="details.html?id=${item.id}" class="view-details-btn">
+            <button class="view-details-btn" data-details-id="${item.id}">
     View Details →
-</a>
+</button>
 
                 <div class="food-bottom">
                     <span class="price">₹${item.price}</span>
@@ -67,12 +67,45 @@ export function displayMenu(menu, addToCart, sortOrder = "default") {
         </div>
     `).join("");
 
-    // Event delegation
-    container.onclick = function(event) {
-        const button = event.target.closest(".add-to-cart-btn");
+   // Event delegation
+container.onclick = function(event) {
 
-        if (!button || !container.contains(button)) return;
+    // View Details
+    const detailsButton = event.target.closest(".view-details-btn");
 
-        addToCart(Number(button.dataset.id));
-    };
+    if (detailsButton) {
+        const foodId = Number(detailsButton.dataset.detailsId);
+        const food = menu.find(item => item.id === foodId);
+
+        if (!food) return;
+
+        document.getElementById("popupFoodImage").src = foodImages[food.id];
+        document.getElementById("popupFoodName").textContent = food.name;
+        document.getElementById("popupFoodCategory").textContent = food.category;
+        document.getElementById("popupFoodPrice").textContent = food.price;
+
+        document.getElementById("foodDetailsModal").style.display = "flex";
+
+        const popupAddButton = document.getElementById("popupAddToCart");
+
+        popupAddButton.disabled = !food.available;
+        popupAddButton.textContent = food.available ? "🛒 Add to Cart" : "Unavailable";
+
+        popupAddButton.onclick = () => {
+            if (food.available) {
+                addToCart(food.id);
+                document.getElementById("foodDetailsModal").style.display = "none";
+            }
+        };
+
+        return;
+    }
+
+    // Add to Cart
+    const button = event.target.closest(".add-to-cart-btn");
+
+    if (!button || !container.contains(button)) return;
+
+    addToCart(Number(button.dataset.id));
+};
 }

@@ -19,12 +19,15 @@
             <a href="#about">About</a>
         </nav>
 
-        <div class="nav-actions">
-           <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
-            <button class="cart-btn" onclick="openCart()">
-                🛒 Cart <span id="cartCount">0</span>
-            </button>
-        </div>
+       <div class="nav-actions">
+    <button id="themeToggle" class="orders-btn">🌙 Dark Mode</button>
+
+    <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+</div>
     </header>
 
 
@@ -275,7 +278,28 @@
     <script type="module" src="main.js"></script>
 <!-- TOAST NOTIFICATION -->
 <div id="toast" class="toast"></div>
+<!-- FOOD DETAILS POPUP -->
+<div class="modal" id="foodDetailsModal">
+    <div class="modal-content details-card">
 
+        <button class="close-btn" onclick="closeFoodDetails()">×</button>
+
+        <img id="popupFoodImage" src="" alt="Food">
+
+        <div class="details-info">
+            <span id="popupFoodCategory"></span>
+
+            <h1 id="popupFoodName"></h1>
+
+            <h2>₹<span id="popupFoodPrice"></span></h2>
+
+            <p>Freshly prepared and delicious!</p>
+
+            <p id="popupFoodAvailability"></p>
+        </div>
+
+    </div>
+</div>
 <!-- CUSTOM CONFIRMATION MODAL -->
 <div class="modal" id="confirmModal">
     <div class="modal-content confirm-content">
