@@ -20,11 +20,16 @@
         </nav>
 
         <div class="nav-actions">
-           <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
-            <button class="cart-btn" onclick="openCart()">
-                🛒 Cart <span id="cartCount">0</span>
-            </button>
-        </div>
+    <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+
+    <button class="orders-btn" onclick="openOrders()">
+        📦 View My Orders
+    </button>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+</div>
     </header>
 
 
@@ -98,6 +103,11 @@
             id="searchInput"
             placeholder="Search food items..."
         >
+        <select id="sortSelect">
+    <option value="default">Default Order</option>
+    <option value="low-high">Price: Low to High</option>
+    <option value="high-low">Price: High to Low</option>
+</select>
     </section>
 
 
@@ -185,6 +195,25 @@
         </div>
 
     </div>
+    <!-- Confirmation Modal -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content confirm-content">
+        <button class="close-btn" id="closeConfirm">×</button>
+
+        <h2>🛒 Confirm Order</h2>
+        <p>Are you sure you want to place this order?</p>
+
+        <div class="confirm-actions">
+            <button id="cancelOrder" class="secondary-btn">
+                Cancel
+            </button>
+
+            <button id="confirmOrder" class="primary-btn">
+                Yes, Place Order
+            </button>
+        </div>
+    </div>
+</div> 
 
 
     <!-- CHECKOUT MODAL -->
@@ -267,7 +296,8 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
-
+  <script type="module" src="./main.js"></script>
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
 </body>
 </html>
