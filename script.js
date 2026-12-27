@@ -522,6 +522,35 @@ function displayOrders() {
 // CONNECT CART BUTTON
 
 document.querySelector(".cart-btn").onclick = openCart;
+// CATEGORY FILTER
+
+function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    // Remove active class from all category buttons
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    // Highlight selected category
+    if (button) {
+        button.classList.add("active");
+    }
+
+    displayMenu();
+}
+
+
+// SEARCH FOOD ITEMS
+
+document.getElementById("searchInput").addEventListener("input", function() {
+
+    searchText = this.value.toLowerCase().trim();
+
+    displayMenu();
+
+});
 
 
 // INITIALIZE
