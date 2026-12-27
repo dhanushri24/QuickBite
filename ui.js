@@ -49,6 +49,9 @@ export function displayMenu(menu, addToCart, sortOrder = "default") {
                 <p class="food-description">
                     Freshly prepared and delicious!
                 </p>
+                <a href="details.html?id=${item.id}" class="view-details-btn">
+    View Details →
+</a>
 
                 <div class="food-bottom">
                     <span class="price">₹${item.price}</span>
