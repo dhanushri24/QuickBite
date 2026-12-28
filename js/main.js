@@ -1,3 +1,4 @@
+import "./supabaseClient.js";
 import { loadMenu } from "./api.js";
 import { displayMenu } from "./ui.js";
 import { setCategory, setSearchText, debounce } from "./utils.js";

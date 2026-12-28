@@ -27,12 +27,12 @@ export function displayMenu(menu, addToCart, sortOrder = "default") {
     }
 
     const foodImages = {
-        1: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",
-        2: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600",
-        3: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600",
-        4: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
-        5: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600",
-        6: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+        3: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",
+        4: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600",
+        5: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600",
+        6: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+        7: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600",
+        8: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
     };
 
     // Display food cards
