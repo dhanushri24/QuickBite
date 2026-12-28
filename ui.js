@@ -1,19 +1,25 @@
-import { currentCategory, searchText } from "./utils.js";
+import { currentCategory, searchText, sortByPrice } from "./utils.js";
 
-export function displayMenu(menu, addToCart) {
+export function displayMenu(menu, addToCart, sortOrder = "default") {
     const container = document.getElementById("menuContainer");
 
-    const filteredMenu = menu.filter(item => {
+    // Filter by category and search text
+    let filteredMenu = menu.filter(({ name, category }) => {
         const categoryMatch =
             currentCategory === "All" ||
-            item.category === currentCategory;
+            category === currentCategory;
 
         const searchMatch =
-            item.name.toLowerCase().includes(searchText) ||
-            item.category.toLowerCase().includes(searchText);
+            name.toLowerCase().includes(searchText) ||
+            category.toLowerCase().includes(searchText);
 
         return categoryMatch && searchMatch;
     });
+
+    // Sort food items by price
+    if (sortOrder !== "default") {
+        filteredMenu = sortByPrice(filteredMenu, sortOrder);
+    }
 
     if (filteredMenu.length === 0) {
         container.innerHTML = "<p>No food items found!</p>";
@@ -29,6 +35,7 @@ export function displayMenu(menu, addToCart) {
         6: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
     };
 
+    // Display food cards
     container.innerHTML = filteredMenu.map(item => `
         <div class="food-card ${!item.available ? "unavailable" : ""}">
             <div class="food-image">
@@ -38,9 +45,13 @@ export function displayMenu(menu, addToCart) {
 
             <div class="food-details">
                 <h3>${item.name}</h3>
+
                 <p class="food-description">
                     Freshly prepared and delicious!
                 </p>
+            <button class="view-details-btn" data-details-id="${item.id}">
+    View Details →
+</button>
 
                 <div class="food-bottom">
                     <span class="price">₹${item.price}</span>
@@ -56,9 +67,45 @@ export function displayMenu(menu, addToCart) {
         </div>
     `).join("");
 
-    container.querySelectorAll(".add-to-cart-btn").forEach(button => {
-        button.addEventListener("click", () => {
-            addToCart(Number(button.dataset.id));
-        });
-    });
+   // Event delegation
+container.onclick = function(event) {
+
+    // View Details
+    const detailsButton = event.target.closest(".view-details-btn");
+
+    if (detailsButton) {
+        const foodId = Number(detailsButton.dataset.detailsId);
+        const food = menu.find(item => item.id === foodId);
+
+        if (!food) return;
+
+        document.getElementById("popupFoodImage").src = foodImages[food.id];
+        document.getElementById("popupFoodName").textContent = food.name;
+        document.getElementById("popupFoodCategory").textContent = food.category;
+        document.getElementById("popupFoodPrice").textContent = food.price;
+
+        document.getElementById("foodDetailsModal").style.display = "flex";
+
+        const popupAddButton = document.getElementById("popupAddToCart");
+
+        popupAddButton.disabled = !food.available;
+        popupAddButton.textContent = food.available ? "🛒 Add to Cart" : "Unavailable";
+
+        popupAddButton.onclick = () => {
+            if (food.available) {
+                addToCart(food.id);
+                document.getElementById("foodDetailsModal").style.display = "none";
+            }
+        };
+
+        return;
+    }
+
+    // Add to Cart
+    const button = event.target.closest(".add-to-cart-btn");
+
+    if (!button || !container.contains(button)) return;
+
+    addToCart(Number(button.dataset.id));
+};
 }

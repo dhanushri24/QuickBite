@@ -19,12 +19,15 @@
             <a href="#about">About</a>
         </nav>
 
-        <div class="nav-actions">
-           <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
-            <button class="cart-btn" onclick="openCart()">
-                🛒 Cart <span id="cartCount">0</span>
-            </button>
-        </div>
+       <div class="nav-actions">
+    <button id="themeToggle" class="orders-btn">🌙 Dark Mode</button>
+
+    <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+</div>
     </header>
 
 
@@ -98,6 +101,11 @@
             id="searchInput"
             placeholder="Search food items..."
         >
+        <select id="sortSelect">
+    <option value="default">Default Order</option>
+    <option value="low-high">Price: Low to High</option>
+    <option value="high-low">Price: High to Low</option>
+</select>
     </section>
 
 
@@ -268,6 +276,43 @@
 
     <!-- JAVASCRIPT -->
     <script type="module" src="main.js"></script>
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
+<!-- FOOD DETAILS POPUP -->
+<div class="modal" id="foodDetailsModal">
+    <div class="modal-content details-card">
 
+        <button class="close-btn" onclick="closeFoodDetails()">×</button>
+
+        <img id="popupFoodImage" src="" alt="Food">
+
+        <div class="details-info">
+            <span id="popupFoodCategory"></span>
+
+            <h1 id="popupFoodName"></h1>
+
+            <h2>₹<span id="popupFoodPrice"></span></h2>
+
+            <p>Freshly prepared and delicious!</p>
+
+            <p id="popupFoodAvailability"></p>
+        </div>
+
+    </div>
+</div>
+<!-- CUSTOM CONFIRMATION MODAL -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content confirm-content">
+        <button class="close-btn" id="confirmClose">×</button>
+
+        <h2>Are you sure?</h2>
+        <p id="confirmMessage">Do you want to remove this item?</p>
+
+        <div class="confirm-actions">
+            <button class="primary-btn" id="confirmYes">Yes, Remove</button>
+            <button class="secondary-btn" id="confirmNo">Cancel</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>
