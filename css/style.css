@@ -1484,3 +1484,44 @@ body.dark-mode .details-info h2 {
         padding: 25px;
     }
 }
+/* Admin Dashboard */
+
+.admin-menu,
+.admin-reports {
+    background: var(--card-bg);
+    padding: 24px;
+    margin: 25px 0;
+    border-radius: 15px;
+}
+
+#adminSearch {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-item button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#pagination {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#adminMessage {
+    margin-top: 15px;
+}

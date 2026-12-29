@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite Admin Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>🍔 QuickBite Admin</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="container">
+        <h2>Admin Dashboard</h2>
+        <p>Manage your food catalog and orders.</p>
+
+        <section class="admin-menu">
+            <h3>Menu Management</h3>
+
+            <input
+                type="search"
+                id="adminSearch"
+                placeholder="Search food items..."
+            >
+
+            <div id="adminMenu">
+                Loading menu...
+            </div>
+
+            <div id="pagination"></div>
+        </section>
+
+        <section class="admin-reports">
+            <h3>Order Reports</h3>
+            <button id="exportOrdersBtn">Export Orders CSV</button>
+        </section>
+
+        <p id="adminMessage"></p>
+    </main>
+
+    <script type="module">
+    import { requireAdmin } from "./js/adminGuard.js";
+
+    const allowed = await requireAdmin();
+
+    if (allowed) {
+        await import("./js/admin.js");
+    } else {
+        document.body.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
