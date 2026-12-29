@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QuickBite | Delicious Food, Delivered Fast</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
 
        <div class="nav-actions">
     <button id="themeToggle" class="orders-btn">🌙 Dark Mode</button>
-
+<button id="logoutBtn" class="orders-btn">🚪 Logout</button>
     <button class="orders-btn" onclick="openOrders()">📦 View My Orders</button>
 
     <button class="cart-btn" onclick="openCart()">
@@ -275,7 +275,15 @@
 
 
     <!-- JAVASCRIPT -->
-    <script type="module" src="main.js"></script>
+    <script type="module">
+    import { requireAuth } from "./js/authGuard.js";
+
+    const isAuthenticated = await requireAuth();
+
+    if (isAuthenticated) {
+        await import("./js/main.js");
+    }
+</script>
 <!-- TOAST NOTIFICATION -->
 <div id="toast" class="toast"></div>
 <!-- FOOD DETAILS POPUP -->

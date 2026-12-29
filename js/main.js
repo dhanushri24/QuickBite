@@ -1,3 +1,5 @@
+import { supabase } from "./supabaseClient.js";
+import "./supabaseClient.js";
 import { loadMenu } from "./api.js";
 import { displayMenu } from "./ui.js";
 import { setCategory, setSearchText, debounce } from "./utils.js";
@@ -457,4 +459,29 @@ document.getElementById("foodDetailsModal").addEventListener("click", function (
     if (event.target === this) {
         this.style.display = "none";
     }
+});
+// LOGOUT FUNCTIONALITY
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", async () => {
+
+    logoutBtn.disabled = true;
+    logoutBtn.textContent = "Logging out...";
+
+    try {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            throw error;
+        }
+
+        window.location.replace("auth.html");
+
+    } catch (error) {
+        showToast("Logout failed: " + error.message);
+
+        logoutBtn.disabled = false;
+        logoutBtn.textContent = "🚪 Logout";
+    }
+
 });
