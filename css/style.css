@@ -1382,3 +1382,105 @@ body.dark-mode .details-info h2 {
 #foodDetailsModal .details-info h2 span {
     font-size: 42px !important;
 }
+/* AUTHENTICATION PAGE */
+
+.auth-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #fff3e8, #ffe0cc);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.auth-card .logo {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.auth-card form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.auth-card form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.auth-card form input:focus {
+    outline: none;
+    border-color: #ff784f;
+}
+
+.auth-card .full-btn {
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.auth-card [hidden] {
+    display: none !important;
+}
+
+.auth-switch {
+    margin-top: 25px;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: #ff7043;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.auth-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #ff7043;
+    text-decoration: none;
+}
+
+#authMessage {
+    font-size: 14px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px;
+    }
+}
