@@ -1484,13 +1484,13 @@ body.dark-mode .details-info h2 {
         padding: 25px;
     }
 }
-/* ORDER RECEIPT */
+/* ========== ORDER RECEIPT ========== */
 
 .receipt-container {
     max-width: 650px;
     margin: 40px auto;
     padding: 35px;
-    background: var(--card-bg);
+    background: var(--card);
     border-radius: 15px;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
 }
@@ -1499,11 +1499,7 @@ body.dark-mode .details-info h2 {
     line-height: 1.8;
 }
 
-#receiptContent h1 {
-    text-align: center;
-    font-size: 32px;
-}
-
+#receiptContent h1,
 #receiptContent h3 {
     text-align: center;
 }
@@ -1551,6 +1547,7 @@ body.dark-mode .details-info h2 {
         flex-direction: column;
     }
 }
+
 /* PRINT RECEIPT */
 
 @media print {
@@ -1574,4 +1571,46 @@ body.dark-mode .details-info h2 {
     #receiptContent {
         color: black !important;
     }
+}
+
+/* ========== ADMIN DASHBOARD ========== */
+
+.admin-menu,
+.admin-reports {
+    background: var(--card);
+    padding: 24px;
+    margin: 25px 0;
+    border-radius: 15px;
+}
+
+#adminSearch {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-item button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#pagination {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#adminMessage {
+    margin-top: 15px;
 }
