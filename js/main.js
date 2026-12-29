@@ -230,22 +230,21 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
         return;
     }
 
-    if (!navigator.onLine) {
-        showToast("You are offline! Please check your internet.");
-        return;
-    }
-
     const button = this.querySelector('button[type="submit"]');
 
     button.disabled = true;
     button.textContent = "Saving Order...";
 
     try {
-        const {
-            data: { user },
-            error: userError
-        } = await supabase.auth.getUser();
+    await fetch("https://mnfhibhictxoiyguqdds.supabase.co/rest/v1/", {
+        method: "HEAD",
+        cache: "no-store"
+    });
 
+    const {
+        data: { user },
+        error: userError
+    } = await supabase.auth.getUser();
         if (userError || !user) {
             throw new Error("Please login again to place your order.");
         }
@@ -258,11 +257,15 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
         // Save main order
         const { data: order, error: orderError } = await supabase
             .from("orders")
-            .insert({
-                user_id: user.id,
-                total_amount: total,
-                status: "Pending"
-            })
+         .insert({
+    user_id: user.id,
+    total_amount: total,
+    status: "Pending",
+    customer_name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    address: document.getElementById("customerAddress").value.trim(),
+    payment_method: document.getElementById("paymentMethod").value
+})
             .select("id")
             .single();
 
@@ -318,10 +321,15 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
 
         showToast("🎉 Your order has been placed successfully!");
 
-    } catch (error) {
-        console.error("Checkout error:", error);
+   } catch (error) {
+    console.error("Checkout error:", error);
+
+    if (!navigator.onLine || error instanceof TypeError) {
+        showToast("You are offline! Please check your internet.");
+    } else {
         showToast("Order failed: " + error.message);
-    } finally {
+    }
+}finally {
         button.disabled = false;
         button.textContent = "Place Order";
     }
@@ -330,41 +338,97 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
 function closeOrders() {
     document.getElementById("ordersModal").style.display = "none";
 }
+function viewReceipt(orderId) {
+    window.location.href =
+        `receipt.html?id=${encodeURIComponent(orderId)}`;
+}
 
-function displayOrders() {
-    const orders = JSON.parse(
-        localStorage.getItem("quickbiteOrders")
-    ) || [];
-
+window.viewReceipt = viewReceipt;
+async function displayOrders() {
     const ordersList = document.getElementById("ordersList");
 
-    if (orders.length === 0) {
-        ordersList.innerHTML = `
-            <div class="empty-orders">
-                <h3>No Orders Yet! 🍽️</h3>
-                <p>Your delicious orders will appear here.</p>
-            </div>
-        `;
-        return;
-    }
+    ordersList.innerHTML = "<p>Loading your orders...</p>";
 
-    ordersList.innerHTML = orders.map(order => `
-        <div class="order-card">
-            <h3>📦 Order #${order.orderId}</h3>
-            <p><strong>Customer:</strong> ${order.customer}</p>
-            <p><strong>Phone:</strong> ${order.phone}</p>
-            <p><strong>Address:</strong> ${order.address}</p>
-            <p><strong>Amount:</strong> ₹${order.total}</p>
-            <p><strong>Payment:</strong> ${order.payment}</p>
-            <p><strong>Date:</strong> ${order.date}</p>
-            <p><strong>Status:</strong> ${order.status}</p>
-            <hr>
-            <h4>Ordered Items</h4>
-            ${order.items.map(item => `
-                <p>${item.name} × ${item.quantity}</p>
-            `).join("")}
-        </div>
-    `).join("");
+    try {
+        // Get currently logged-in user
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            ordersList.textContent = "Please log in to view your orders.";
+            return;
+        }
+
+        // Fetch only this user's orders
+        const { data: orders, error: ordersError } = await supabase
+            .from("orders")
+            .select("id, created_at, total_amount, status, customer_name, phone, address, payment_method")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false });
+
+        if (ordersError) throw ordersError;
+
+        if (!orders || orders.length === 0) {
+            ordersList.innerHTML = `
+                <div class="empty-orders">
+                    <h3>No Orders Yet! 🍽️</h3>
+                    <p>Your delicious orders will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Fetch items belonging to these orders
+        const orderIds = orders.map(order => order.id);
+
+        const { data: items, error: itemsError } = await supabase
+            .from("order_items")
+            .select("order_id, item_name, unit_price, quantity")
+            .in("order_id", orderIds);
+
+        if (itemsError) throw itemsError;
+
+        // Safely display database text
+        const safe = value => {
+            const div = document.createElement("div");
+            div.textContent = value ?? "";
+            return div.innerHTML;
+        };
+
+        ordersList.innerHTML = orders.map(order => {
+            const orderItems = items.filter(
+                item => item.order_id === order.id
+            );
+
+            return `
+                <div class="order-card">
+                    <h3>📦 Order #QB${order.id}</h3>
+                    <p><strong>Customer:</strong> ${safe(order.customer_name)}</p>
+                    <p><strong>Phone:</strong> ${safe(order.phone)}</p>
+                    <p><strong>Address:</strong> ${safe(order.address)}</p>
+                    <p><strong>Amount:</strong> ₹${order.total_amount}</p>
+                    <p><strong>Payment:</strong> ${safe(order.payment_method)}</p>
+                    <p><strong>Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>
+                    <p><strong>Status:</strong> ${safe(order.status)}</p>
+                    <hr>
+                    <h4>Ordered Items</h4>
+
+                    ${orderItems.map(item => `
+                        <p>${safe(item.item_name)} × ${item.quantity}</p>
+                    `).join("")}
+
+                    <button class="receipt-btn"
+                        onclick="viewReceipt('QB${order.id}')">
+                        🧾 View Receipt
+                    </button>
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("Orders loading error:", error);
+        ordersList.textContent = "Unable to load orders. Please try again.";
+    }
 }
 
 document.querySelector(".cart-btn").addEventListener("click", () => {
@@ -485,3 +549,4 @@ logoutBtn.addEventListener("click", async () => {
     }
 
 });
+window.openOrders = openOrders;
