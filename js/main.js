@@ -59,9 +59,12 @@ document.addEventListener("keydown", event => {
     }
 });
 let menu = [];
-let cart = [];
-let sortOrder = "default";
 
+let cart = JSON.parse(
+    localStorage.getItem("quickbiteCart")
+) || [];
+
+let sortOrder = "default";
 function renderMenu() {
     displayMenu(menu, addToCart, sortOrder);
 }
@@ -101,12 +104,18 @@ function updateCart() {
         totalElement.innerText = "0";
         return;
     }
+    localStorage.setItem(
+    "quickbiteCart",
+    JSON.stringify(cart)
+);
 
-    let total = 0;
+   const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+);
 
-    cartItems.innerHTML = cart.map(item => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
+cartItems.innerHTML = cart.map(item => {
+    const itemTotal = item.price * item.quantity;
 
         return `
             <div class="cart-item">
@@ -209,49 +218,114 @@ function displayCheckoutSummary() {
 function closeCheckout() {
     document.getElementById("checkoutModal").style.display = "none";
 }
-document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (cart.length === 0) return;
-
-    const order = {
-        orderId: "QB" + Date.now(),
-        customer: document.getElementById("customerName").value,
-        phone: document.getElementById("customerPhone").value,
-        address: document.getElementById("customerAddress").value,
-        payment: document.getElementById("paymentMethod").value,
-        items: cart.map(item => ({ ...item })),
-        total: cart.reduce(
-            (sum, item) => sum + item.price * item.quantity, 0
-        ),
-        date: new Date().toLocaleString(),
-        status: "Order Confirmed"
-    };
-
-    const orders = JSON.parse(
-        localStorage.getItem("quickbiteOrders")
-    ) || [];
-
-    orders.unshift(order);
-
-    localStorage.setItem(
-        "quickbiteOrders",
-        JSON.stringify(orders)
-    );
-
-    cart = [];
-    updateCart();
-
-    document.getElementById("checkoutForm").reset();
-
-    closeCheckout();
-
-    showToast("🎉 Your order has been placed successfully!");
-});
 function openOrders() {
     document.getElementById("ordersModal").style.display = "flex";
     displayOrders();
 }
+document.getElementById("checkoutForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        showToast("Your cart is empty!");
+        return;
+    }
+
+    if (!navigator.onLine) {
+        showToast("You are offline! Please check your internet.");
+        return;
+    }
+
+    const button = this.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Saving Order...";
+
+    try {
+        const {
+            data: { user },
+            error: userError
+        } = await supabase.auth.getUser();
+
+        if (userError || !user) {
+            throw new Error("Please login again to place your order.");
+        }
+
+        const total = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+        );
+
+        // Save main order
+        const { data: order, error: orderError } = await supabase
+            .from("orders")
+            .insert({
+                user_id: user.id,
+                total_amount: total,
+                status: "Pending"
+            })
+            .select("id")
+            .single();
+
+        if (orderError) throw orderError;
+
+        // Save individual order items
+        const orderItems = cart.map(item => ({
+            order_id: order.id,
+            item_id: item.id,
+            item_name: item.name,
+            unit_price: item.price,
+            quantity: item.quantity
+        }));
+
+        const { error: itemsError } = await supabase
+            .from("order_items")
+            .insert(orderItems);
+
+        if (itemsError) throw itemsError;
+
+        // Keep existing local order history
+        const localOrder = {
+            orderId: "QB" + order.id,
+            customer: document.getElementById("customerName").value,
+            phone: document.getElementById("customerPhone").value,
+            address: document.getElementById("customerAddress").value,
+            payment: document.getElementById("paymentMethod").value,
+            items: cart.map(item => ({ ...item })),
+            total,
+            date: new Date().toLocaleString(),
+            status: "Order Confirmed"
+        };
+
+        const orders = JSON.parse(
+            localStorage.getItem("quickbiteOrders")
+        ) || [];
+
+        orders.unshift(localOrder);
+
+        localStorage.setItem(
+            "quickbiteOrders",
+            JSON.stringify(orders)
+        );
+
+        // Clear cart only after both Supabase saves succeed
+        cart = [];
+        updateCart();
+
+        localStorage.removeItem("quickbiteCart");
+
+        this.reset();
+        closeCheckout();
+
+        showToast("🎉 Your order has been placed successfully!");
+
+    } catch (error) {
+        console.error("Checkout error:", error);
+        showToast("Order failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Place Order";
+    }
+});
 
 function closeOrders() {
     document.getElementById("ordersModal").style.display = "none";
